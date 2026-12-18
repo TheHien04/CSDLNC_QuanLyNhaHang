@@ -1,102 +1,85 @@
-﻿--Thêm phiếu đặt
-CREATE PROCEDURE SP_ThemPhieuDat
+﻿USE QuanLyNhaHang;
+GO
+
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
+-- Thêm phiếu đặt theo các cột có trong PHIEU_DAT
+IF OBJECT_ID(N'dbo.SP_ThemPhieuDat', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_ThemPhieuDat AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_ThemPhieuDat
     @MA_PHIEU CHAR(10),
     @MA_KH CHAR(10),
-    @MA_NV CHAR(10),
-    @NGAY_DAT DATE,
-    @NGAY_BAN DATE
+    @MA_NV CHAR(10) = NULL,
+    @NGAY_DAT DATE = NULL
 AS
 BEGIN
-    -- Kiểm tra mã nhân viên có tồn tại không
-    IF NOT EXISTS (SELECT 1 FROM NHAN_VIEN WHERE MA_NV = @MA_NV)
-    BEGIN
-        PRINT 'Mã nhân viên không tồn tại!';
-        RETURN;
-    END
+    SET NOCOUNT ON;
 
-    -- Kiểm tra mã khách hàng có tồn tại không
-    IF NOT EXISTS (SELECT 1 FROM KHACH_HANG WHERE MA_KH = @MA_KH)
-    BEGIN
-        PRINT 'Mã khách hàng không tồn tại!';
-        RETURN;
-    END
-
-    -- Kiểm tra ràng buộc ngày đặt <= ngày bàn
-    IF @NGAY_DAT > @NGAY_BAN
-    BEGIN
-        PRINT 'Ngày đặt phải nhỏ hơn hoặc bằng ngày bàn!';
-        RETURN;
-    END
-
-    -- Thêm phiếu đặt mới
-    INSERT INTO PHIEU_DAT (MA_PHIEU, MA_KH, MA_NV, NGAY_DAT, NGAY_BAN)
-    VALUES (@MA_PHIEU, @MA_KH, @MA_NV, @NGAY_DAT, @NGAY_BAN);
-
-    PRINT 'Thêm phiếu đặt thành công!';
+    INSERT INTO PHIEU_DAT (MA_PHIEU, MA_KH, MA_NV, NGAY_DAT)
+    VALUES (@MA_PHIEU, @MA_KH, @MA_NV, COALESCE(@NGAY_DAT, CONVERT(date, GETDATE())));
 END;
+GO
 
---Xóa phiếu đặt
-CREATE PROCEDURE SP_XoaPhieuDat
+-- Xóa phiếu đặt chưa có hóa đơn; khóa ngoại sẽ xóa chi tiết món đi kèm
+IF OBJECT_ID(N'dbo.SP_XoaPhieuDat', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_XoaPhieuDat AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_XoaPhieuDat
     @MA_PHIEU CHAR(10)
 AS
 BEGIN
-    -- Kiểm tra phiếu đặt có liên kết với hóa đơn không
+    SET NOCOUNT ON;
+
     IF EXISTS (SELECT 1 FROM HOA_DON WHERE MA_PHIEU = @MA_PHIEU)
-    BEGIN
-        PRINT 'Phiếu đặt đã liên kết với hóa đơn, không thể xóa!';
-        RETURN;
-    END
+        THROW 50021, N'Phiếu đặt đã có hóa đơn nên không thể xóa.', 1;
 
-    -- Kiểm tra phiếu đặt có liên kết với chi tiết phiếu không
-    IF EXISTS (SELECT 1 FROM CHI_TIET_PHIEU WHERE MA_PHIEU = @MA_PHIEU)
-    BEGIN
-        PRINT 'Phiếu đặt đã liên kết với chi tiết phiếu, không thể xóa!';
-        RETURN;
-    END
-
-    -- Xóa phiếu đặt
     DELETE FROM PHIEU_DAT WHERE MA_PHIEU = @MA_PHIEU;
-
-    PRINT 'Xóa phiếu đặt thành công!';
 END;
+GO
 
---Tìm kiếm phiếu đặt
-CREATE PROCEDURE SP_TimKiemPhieuDat
+-- Tìm phiếu đặt theo ngày, khách hàng hoặc nhân viên lập
+IF OBJECT_ID(N'dbo.SP_TimKiemPhieuDat', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_TimKiemPhieuDat AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_TimKiemPhieuDat
     @NGAY_DAT DATE = NULL,
-    @MA_BAN CHAR(10) = NULL,
+    @MA_KH CHAR(10) = NULL,
     @MA_NV CHAR(10) = NULL
 AS
 BEGIN
-    -- Truy vấn phiếu đặt theo các tiêu chí
-    SELECT 
-        MA_PHIEU AS MaPhieu,
-        MA_KH AS MaKhachHang,
-        MA_NV AS MaNhanVien,
-        NGAY_DAT AS NgayDat,
-        NGAY_BAN AS NgayBan
+    SET NOCOUNT ON;
+
+    SELECT MA_PHIEU, MA_KH, MA_NV, NGAY_DAT
     FROM PHIEU_DAT
     WHERE (@NGAY_DAT IS NULL OR NGAY_DAT = @NGAY_DAT)
-      AND (@MA_BAN IS NULL OR MA_BAN = @MA_BAN)
+      AND (@MA_KH IS NULL OR MA_KH = @MA_KH)
       AND (@MA_NV IS NULL OR MA_NV = @MA_NV);
 END;
+GO
 
---Cập nhật phiếu đặt
-REATE PROCEDURE SP_CapNhatPhieuDat
+-- Cập nhật thông tin phiếu đặt
+IF OBJECT_ID(N'dbo.SP_CapNhatPhieuDat', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_CapNhatPhieuDat AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_CapNhatPhieuDat
     @MA_PHIEU CHAR(10),
-    @MA_BAN CHAR(10)
+    @MA_KH CHAR(10) = NULL,
+    @MA_NV CHAR(10) = NULL,
+    @NGAY_DAT DATE = NULL
 AS
 BEGIN
-    -- Kiểm tra phiếu đặt có tồn tại không
-    IF NOT EXISTS (SELECT 1 FROM PHIEU_DAT WHERE MA_PHIEU = @MA_PHIEU)
-    BEGIN
-        PRINT 'Phiếu đặt không tồn tại!';
-        RETURN;
-    END
+    SET NOCOUNT ON;
 
-    -- Cập nhật mã bàn
     UPDATE PHIEU_DAT
-    SET MA_BAN = @MA_BAN
+    SET MA_KH = COALESCE(@MA_KH, MA_KH),
+        MA_NV = COALESCE(@MA_NV, MA_NV),
+        NGAY_DAT = COALESCE(@NGAY_DAT, NGAY_DAT)
     WHERE MA_PHIEU = @MA_PHIEU;
 
-    PRINT 'Cập nhật mã bàn thành công!';
+    IF @@ROWCOUNT = 0
+        THROW 50023, N'Phiếu đặt không tồn tại.', 1;
 END;
+GO

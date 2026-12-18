@@ -1,60 +1,131 @@
-﻿--Thêm mới nhân viên
-CREATE PROCEDURE SP_ThemNhanVien
+﻿USE QuanLyNhaHang;
+GO
+
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
+-- Thêm nhân viên
+IF OBJECT_ID(N'dbo.SP_ThemNhanVien', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_ThemNhanVien AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_ThemNhanVien
 	@MA_NV CHAR(10),
-	@MA_QUANLI CHAR(10),
 	@MA_CHINHANH CHAR(10),
     @HOTEN NVARCHAR(100),
-    @MA_BOPHAN CHAR(10),
-    @NGSINH DATE,
-    @GIOITINH CHAR(1),
-    @SDT CHAR(10),
-    @LUONG FLOAT,
-    @DIEM_PV FLOAT,
-    @NGAY_BD DATE,
-    @NGAY_KT DATE
+	@MA_QUANLI CHAR(10) = NULL,
+    @MA_BOPHAN CHAR(10) = NULL,
+    @NGSINH DATE = NULL,
+    @GIOITINH CHAR(1) = NULL,
+    @SDT CHAR(10) = NULL,
+    @LUONG DECIMAL(19,2) = NULL,
+    @DIEM_PV FLOAT = NULL,
+    @NGAY_BD DATE = NULL,
+    @NGAY_KT DATE = NULL
 AS
 BEGIN
-  INSERT INTO NHAN_VIEN (MA_NV, MA_QUANLI, MA_CHINHANH, HOTEN, MA_BOPHAN, NGSINH, GIOITINH, SDT, LUONG, DIEM_PV, NGAY_BD, NGAY_KT)
-  VALUES (@MA_NV, @MA_QUANLI, @MA_CHINHANH, @HOTEN, @MA_BOPHAN, @NGSINH, @GIOITINH, @SDT, @LUONG, @DIEM_PV, @NGAY_BD, @NGAY_KT);
+    SET NOCOUNT ON;
+
+    IF @NGAY_BD IS NOT NULL AND @NGAY_KT IS NOT NULL AND @NGAY_BD > @NGAY_KT
+        THROW 50031, N'Ngày bắt đầu không được sau ngày kết thúc.', 1;
+
+    INSERT INTO NHAN_VIEN
+        (MA_NV, MA_QUANLI, MA_CHINHANH, HOTEN, MA_BOPHAN, NGSINH, GIOITINH, SDT, LUONG, DIEM_PV, NGAY_BD, NGAY_KT)
+    VALUES
+        (@MA_NV, @MA_QUANLI, @MA_CHINHANH, @HOTEN, @MA_BOPHAN, @NGSINH, @GIOITINH, @SDT, @LUONG, @DIEM_PV, @NGAY_BD, @NGAY_KT);
 END;
---Xem danh sách nhân viên theo chi nhánh
-CREATE PROCEDURE SP_LietKeNhanVienTheoChiNhanh
-  @MA_CHINHANH CHAR(10)
+GO
+
+-- Xóa nhân viên an toàn; FK quản lý là NO ACTION để SQL Server không tạo multiple cascade paths.
+IF OBJECT_ID(N'dbo.SP_XoaNhanVien', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_XoaNhanVien AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_XoaNhanVien
+    @MA_NV CHAR(10)
 AS
 BEGIN
-  SELECT * FROM NHAN_VIEN WHERE MA_CHINHANH = @MA_CHINHANH;
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+        IF NOT EXISTS (
+            SELECT 1
+            FROM dbo.NHAN_VIEN WITH (UPDLOCK, HOLDLOCK)
+            WHERE MA_NV = @MA_NV
+        )
+            THROW 50034, N'Nhân viên không tồn tại.', 1;
+
+        UPDATE dbo.NHAN_VIEN
+        SET MA_QUANLI = NULL
+        WHERE MA_QUANLI = @MA_NV;
+
+        DELETE FROM dbo.NHAN_VIEN
+        WHERE MA_NV = @MA_NV;
+
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH;
 END;
---Cập nhật nhân viên
-CREATE PROCEDURE SP_CapNhatNhanVien
+GO
+
+-- Liệt kê nhân viên theo chi nhánh
+IF OBJECT_ID(N'dbo.SP_LietKeNhanVienTheoChiNhanh', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_LietKeNhanVienTheoChiNhanh AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_LietKeNhanVienTheoChiNhanh
+    @MA_CHINHANH CHAR(10)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT MA_NV, MA_QUANLI, MA_CHINHANH, HOTEN, MA_BOPHAN, NGSINH, GIOITINH, SDT, LUONG, DIEM_PV, NGAY_BD, NGAY_KT
+    FROM NHAN_VIEN
+    WHERE MA_CHINHANH = @MA_CHINHANH;
+END;
+GO
+
+-- Cập nhật thông tin và lương nhân viên
+IF OBJECT_ID(N'dbo.SP_CapNhatNhanVien', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_CapNhatNhanVien AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_CapNhatNhanVien
     @MA_NV CHAR(10),
-	@MA_QUANLI CHAR(10),
-	@MA_CHINHANH CHAR(10),
-    @MA_BOPHAN CHAR(10),
-    @SDT CHAR(10),
-    @LUONG FLOAT,
-    @DIEM_PV FLOAT,
-    @NGAY_BD DATE,
-    @NGAY_KT DATE
+	@MA_QUANLI CHAR(10) = NULL,
+	@MA_CHINHANH CHAR(10) = NULL,
+    @MA_BOPHAN CHAR(10) = NULL,
+    @SDT CHAR(10) = NULL,
+    @LUONG DECIMAL(19,2) = NULL,
+    @DIEM_PV FLOAT = NULL,
+    @NGAY_BD DATE = NULL,
+    @NGAY_KT DATE = NULL
 AS
 BEGIN
-    -- Kiểm tra xem nhân viên có tồn tại hay không
+    SET NOCOUNT ON;
+
     IF NOT EXISTS (SELECT 1 FROM NHAN_VIEN WHERE MA_NV = @MA_NV)
-    BEGIN
-        PRINT 'Nhân viên không tồn tại';
-        RETURN;
-    END
+        THROW 50032, N'Nhân viên không tồn tại.', 1;
 
-    -- Tiến hành cập nhật nhân viên
-    UPDATE NHAN_VIEN
-    SET  
-        MA_QUANLI = @MA_QUANLI, 
-		MA_CHINHANH = @MA_CHINHANH, 
-		MA_BOPHAN = @MA_BOPHAN, 
-		SDT = @SDT, @LUONG = @LUONG, 
-		DIEM_PV = @DIEM_PV, 
-		NGAY_BD = @NGAY_BD,
-		NGAY_KT = @NGAY_KT
+    DECLARE @NGAY_BD_HIENTAI DATE;
+    DECLARE @NGAY_KT_HIENTAI DATE;
+    SELECT @NGAY_BD_HIENTAI = NGAY_BD, @NGAY_KT_HIENTAI = NGAY_KT
+    FROM NHAN_VIEN
     WHERE MA_NV = @MA_NV;
+    IF COALESCE(@NGAY_BD, @NGAY_BD_HIENTAI) > COALESCE(@NGAY_KT, @NGAY_KT_HIENTAI)
+        THROW 50033, N'Ngày bắt đầu không được sau ngày kết thúc.', 1;
 
-    PRINT 'Cập nhật thành công';
+    UPDATE NHAN_VIEN
+    SET MA_QUANLI = COALESCE(@MA_QUANLI, MA_QUANLI),
+        MA_CHINHANH = COALESCE(@MA_CHINHANH, MA_CHINHANH),
+        MA_BOPHAN = COALESCE(@MA_BOPHAN, MA_BOPHAN),
+        SDT = COALESCE(@SDT, SDT),
+        LUONG = COALESCE(@LUONG, LUONG),
+        DIEM_PV = COALESCE(@DIEM_PV, DIEM_PV),
+        NGAY_BD = COALESCE(@NGAY_BD, NGAY_BD),
+        NGAY_KT = COALESCE(@NGAY_KT, NGAY_KT)
+    WHERE MA_NV = @MA_NV;
 END;
+GO

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 760" role="img" aria-labelledby="title desc">
+  <title id="title">Hana Sushi platter</title>
+  <desc id="desc">An original illustration of sushi on a ceramic plate with a warm citrus backdrop.</desc>
+  <defs>
+    <linearGradient id="plate" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#e8dccb"/></linearGradient>
+    <linearGradient id="salmon" x1="0" x2="1"><stop stop-color="#f9aa83"/><stop offset="1" stop-color="#e77763"/></linearGradient>
+    <linearGradient id="tuna" x1="0" x2="1"><stop stop-color="#c95055"/><stop offset="1" stop-color="#9d3347"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#6e5145" flood-opacity=".15"/></filter>
+  </defs>
+  <circle cx="484" cy="366" r="315" fill="#f8dca3" opacity=".72"/>
+  <path d="M162 641c-87-77-113-183-67-281 54-115 188-120 269-84 71 31 114 106 184 103 77-3 159-73 235-15 79 61 85 192 8 275-77 82-215 78-332 63-103-13-220 23-297-61Z" fill="#f8c8b6" opacity=".55"/>
+  <g filter="url(#shadow)" transform="rotate(-8 478 378)">
+    <ellipse cx="467" cy="399" rx="329" ry="233" fill="#dac9b7"/>
+    <ellipse cx="467" cy="378" rx="324" ry="231" fill="url(#plate)"/>
+    <ellipse cx="467" cy="378" rx="277" ry="187" fill="#f9f3e9" stroke="#e7d7c3" stroke-width="3"/>
+    <path d="M214 352c58-112 195-161 322-127 82 22 149 74 187 140-48 98-169 159-290 139-99-16-181-73-219-152Z" fill="#f1e7d8" opacity=".8"/>
+    <g transform="translate(252 246) rotate(-16)">
+      <rect x="7" y="47" width="155" height="66" rx="31" fill="#344557"/>
+      <rect x="19" y="31" width="132" height="73" rx="29" fill="#fffaf0"/>
+      <path d="M22 57c25-38 46-29 62-17 20-17 44-20 66 11v24H22z" fill="url(#salmon)"/>
+      <path d="M47 43 94 77m8-42 27 36m-69-5 31 23" stroke="#ffe4c6" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="85" cy="43" rx="8" ry="4" fill="#9cb87f"/>
+    </g>
+    <g transform="translate(428 212) rotate(7)">
+      <rect x="7" y="47" width="155" height="66" rx="31" fill="#344557"/>
+      <rect x="19" y="31" width="132" height="73" rx="29" fill="#fffaf0"/>
+      <path d="M22 57c25-38 46-29 62-17 20-17 44-20 66 11v24H22z" fill="url(#salmon)"/>
+      <path d="M47 43 94 77m8-42 27 36m-69-5 31 23" stroke="#ffe4c6" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="85" cy="43" rx="8" ry="4" fill="#9cb87f"/>
+    </g>
+    <g transform="translate(612 278) rotate(27)">
+      <rect x="7" y="47" width="155" height="66" rx="31" fill="#344557"/>
+      <rect x="19" y="31" width="132" height="73" rx="29" fill="#fffaf0"/>
+      <path d="M22 57c25-38 46-29 62-17 20-17 44-20 66 11v24H22z" fill="url(#tuna)"/>
+      <path d="M47 43 94 77m8-42 27 36m-69-5 31 23" stroke="#f9b6a1" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <g transform="translate(287 436) rotate(13)">
+      <rect x="7" y="47" width="155" height="66" rx="31" fill="#344557"/>
+      <rect x="19" y="31" width="132" height="73" rx="29" fill="#fffaf0"/>
+      <path d="M22 57c25-38 46-29 62-17 20-17 44-20 66 11v24H22z" fill="#d8a56d"/>
+      <path d="M39 47v37m22-45v47m27-48v45m25-40v36" stroke="#f6dcae" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g transform="translate(501 423) rotate(-11)">
+      <rect x="7" y="47" width="155" height="66" rx="31" fill="#344557"/>
+      <rect x="19" y="31" width="132" height="73" rx="29" fill="#fffaf0"/>
+      <path d="M22 57c25-38 46-29 62-17 20-17 44-20 66 11v24H22z" fill="#bb7355"/>
+      <path d="M47 43 94 77m8-42 27 36m-69-5 31 23" stroke="#f4d9b6" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g transform="translate(685 424)">
+      <ellipse cx="36" cy="27" rx="47" ry="30" fill="#e9e0d3"/>
+      <ellipse cx="36" cy="21" rx="42" ry="24" fill="#fffaf2"/>
+      <ellipse cx="36" cy="21" rx="29" ry="14" fill="#526c59"/>
+      <path d="M20 20q9-12 18 0t18 0" fill="none" stroke="#9cb982" stroke-width="3"/>
+    </g>
+    <path d="M228 399c18 16 31 27 49 33m303-174c15-7 31-9 47-8" fill="none" stroke="#8eac73" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#e89a7d"><circle cx="246" cy="444" r="8"/><circle cx="266" cy="457" r="6"/><circle cx="631" cy="489" r="8"/></g>
+    <g fill="#93b694"><path d="M651 353c18-24 37-30 52-25-6 18-22 28-52 25Z"/><path d="M649 356c-18-17-21-33-14-47 15 9 21 23 14 47Z"/></g>
+  </g>
+  <g fill="#e47f6b"><path d="m746 113 9 23 23 9-23 9-9 23-9-23-23-9 23-9z"/><path d="m189 173 6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+  <g fill="#5d806b"><circle cx="742" cy="603" r="6"/><circle cx="222" cy="549" r="5"/></g>
+</svg>

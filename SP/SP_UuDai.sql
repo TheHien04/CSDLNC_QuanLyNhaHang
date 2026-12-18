@@ -1,101 +1,147 @@
-﻿--Thêm ưu đãi mới
-CREATE PROCEDURE SP_ThemUuDai
+﻿USE QuanLyNhaHang;
+GO
+
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
+
+-- Tạo ưu đãi và gắn cho thẻ đầu tiên trong cùng một giao dịch.
+IF OBJECT_ID(N'dbo.SP_ThemUuDai', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_ThemUuDai AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_ThemUuDai
     @MA_UD CHAR(10),
     @MA_THE CHAR(10),
     @TEN_UD NVARCHAR(100),
-    @GIAMGIA FLOAT,
+    @GIAMGIA DECIMAL(5,2),
     @DIEUKIEN NVARCHAR(255),
     @NGAY_BD DATE,
     @NGAY_KT DATE
 AS
 BEGIN
-    -- Kiểm tra ràng buộc ngày bắt đầu < ngày kết thúc
-    IF @NGAY_BD >= @NGAY_KT
-    BEGIN
-        PRINT 'Ngày bắt đầu phải nhỏ hơn ngày kết thúc!';
-        RETURN;
-    END
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
 
-    -- Thêm ưu đãi mới
-    INSERT INTO UU_DAI (MA_UD, MA_THE, TEN_UD, GIAMGIA, DIEUKIEN, NGAY_BD, NGAY_KT)
-    VALUES (@MA_UD, @MA_THE, @TEN_UD, @GIAMGIA, @DIEUKIEN, @NGAY_BD, @NGAY_KT);
+    IF @NGAY_BD IS NULL OR @NGAY_KT IS NULL OR @NGAY_BD >= @NGAY_KT
+        THROW 50001, N'Ngày bắt đầu phải nhỏ hơn ngày kết thúc.', 1;
+    IF @GIAMGIA IS NULL OR @GIAMGIA < 0 OR @GIAMGIA > 100
+        THROW 50002, N'Giảm giá phải nằm trong khoảng 0 đến 100 phần trăm.', 1;
 
-    PRINT 'Thêm ưu đãi mới thành công!';
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        INSERT INTO dbo.UU_DAI (MA_UD, TEN_UD, GIAMGIA, DIEUKIEN, NGAY_BD, NGAY_KT)
+        VALUES (@MA_UD, @TEN_UD, @GIAMGIA, @DIEUKIEN, @NGAY_BD, @NGAY_KT);
+
+        INSERT INTO dbo.THE_UU_DAI (MA_UD, MA_THE)
+        VALUES (@MA_UD, @MA_THE);
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH;
 END;
+GO
 
---Xóa ưu đãi hết hạn
-CREATE PROCEDURE SP_ThemUuDai
+IF OBJECT_ID(N'dbo.SP_GanUuDaiChoThe', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_GanUuDaiChoThe AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_GanUuDaiChoThe
     @MA_UD CHAR(10),
-    @MA_THE CHAR(10),
-    @TEN_UD NVARCHAR(100),
-    @GIAMGIA FLOAT,
-    @DIEUKIEN NVARCHAR(255),
-    @NGAY_BD DATE,
-    @NGAY_KT DATE
+    @MA_THE CHAR(10)
 AS
 BEGIN
-    -- Kiểm tra ràng buộc ngày bắt đầu < ngày kết thúc
-    IF @NGAY_BD >= @NGAY_KT
-    BEGIN
-        PRINT 'Ngày bắt đầu phải nhỏ hơn ngày kết thúc!';
-        RETURN;
-    END
-
-    -- Thêm ưu đãi mới
-    INSERT INTO UU_DAI (MA_UD, MA_THE, TEN_UD, GIAMGIA, DIEUKIEN, NGAY_BD, NGAY_KT)
-    VALUES (@MA_UD, @MA_THE, @TEN_UD, @GIAMGIA, @DIEUKIEN, @NGAY_BD, @NGAY_KT);
-
-    PRINT 'Thêm ưu đãi mới thành công!';
+    SET NOCOUNT ON;
+    INSERT INTO dbo.THE_UU_DAI (MA_UD, MA_THE)
+    VALUES (@MA_UD, @MA_THE);
 END;
+GO
 
---Cập nhật thông tin ưu đãi
-CREATE PROCEDURE SP_CapNhatUuDai
+IF OBJECT_ID(N'dbo.SP_HuyUuDaiKhoiThe', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_HuyUuDaiKhoiThe AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_HuyUuDaiKhoiThe
     @MA_UD CHAR(10),
-    @GIAMGIA FLOAT = NULL,
+    @MA_THE CHAR(10)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DELETE FROM dbo.THE_UU_DAI
+    WHERE MA_UD = @MA_UD AND MA_THE = @MA_THE;
+END;
+GO
+
+IF OBJECT_ID(N'dbo.SP_XoaUuDaiHetHan', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_XoaUuDaiHetHan AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_XoaUuDaiHetHan
+    @NGAY DATE = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @NGAY_KIEMTRA DATE = COALESCE(@NGAY, CONVERT(date, GETDATE()));
+
+    DELETE FROM dbo.UU_DAI
+    WHERE NGAY_KT < @NGAY_KIEMTRA;
+END;
+GO
+
+IF OBJECT_ID(N'dbo.SP_CapNhatUuDai', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_CapNhatUuDai AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_CapNhatUuDai
+    @MA_UD CHAR(10),
+    @GIAMGIA DECIMAL(5,2) = NULL,
     @NGAY_BD DATE = NULL,
-    @NGAY_KT DATE = NULL
+    @NGAY_KT DATE = NULL,
+    @TEN_UD NVARCHAR(100) = NULL,
+    @DIEUKIEN NVARCHAR(255) = NULL
 AS
 BEGIN
-    -- Kiểm tra ưu đãi có tồn tại hay không
-    IF NOT EXISTS (SELECT 1 FROM UU_DAI WHERE MA_UD = @MA_UD)
-    BEGIN
-        PRINT 'Ưu đãi không tồn tại!';
-        RETURN;
-    END
+    SET NOCOUNT ON;
 
-    -- Kiểm tra ràng buộc ngày bắt đầu < ngày kết thúc (nếu được cập nhật)
-    IF @NGAY_BD IS NOT NULL AND @NGAY_KT IS NOT NULL AND @NGAY_BD >= @NGAY_KT
-    BEGIN
-        PRINT 'Ngày bắt đầu phải nhỏ hơn ngày kết thúc!';
-        RETURN;
-    END
+    IF NOT EXISTS (SELECT 1 FROM dbo.UU_DAI WHERE MA_UD = @MA_UD)
+        THROW 50003, N'Ưu đãi không tồn tại.', 1;
 
-    -- Cập nhật ưu đãi
-    UPDATE UU_DAI
-    SET 
-        GIAMGIA = COALESCE(@GIAMGIA, GIAMGIA),
+    IF EXISTS (
+        SELECT 1 FROM dbo.UU_DAI
+        WHERE MA_UD = @MA_UD
+          AND COALESCE(@NGAY_BD, NGAY_BD) >= COALESCE(@NGAY_KT, NGAY_KT)
+    )
+        THROW 50004, N'Ngày bắt đầu phải nhỏ hơn ngày kết thúc.', 1;
+
+    IF @GIAMGIA IS NOT NULL AND (@GIAMGIA < 0 OR @GIAMGIA > 100)
+        THROW 50005, N'Giảm giá phải nằm trong khoảng 0 đến 100 phần trăm.', 1;
+
+    UPDATE dbo.UU_DAI
+    SET GIAMGIA = COALESCE(@GIAMGIA, GIAMGIA),
         NGAY_BD = COALESCE(@NGAY_BD, NGAY_BD),
-        NGAY_KT = COALESCE(@NGAY_KT, NGAY_KT)
+        NGAY_KT = COALESCE(@NGAY_KT, NGAY_KT),
+        TEN_UD = COALESCE(@TEN_UD, TEN_UD),
+        DIEUKIEN = COALESCE(@DIEUKIEN, DIEUKIEN)
     WHERE MA_UD = @MA_UD;
-
-    PRINT 'Cập nhật thông tin ưu đãi thành công!';
 END;
+GO
 
---Tìm kiếm Ưu đãi
-CREATE PROCEDURE SP_TimKiemUuDai
+IF OBJECT_ID(N'dbo.SP_TimKiemUuDai', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.SP_TimKiemUuDai AS RETURN 0;');
+GO
+ALTER PROCEDURE dbo.SP_TimKiemUuDai
     @MA_UD CHAR(10) = NULL,
+    @MA_THE CHAR(10) = NULL,
     @TEN_UD NVARCHAR(100) = NULL
 AS
 BEGIN
-    -- Truy vấn ưu đãi theo mã hoặc tên
-    SELECT 
-        MA_UD AS MaUuDai,
-        TEN_UD AS TenUuDai,
-        GIAMGIA AS GiamGia,
-        DIEUKIEN AS DieuKien,
-        NGAY_BD AS NgayBatDau,
-        NGAY_KT AS NgayKetThuc
-    FROM UU_DAI
-    WHERE (@MA_UD IS NULL OR MA_UD = @MA_UD)
-      AND (@TEN_UD IS NULL OR TEN_UD LIKE '%' + @TEN_UD + '%');
+    SET NOCOUNT ON;
+
+    SELECT U.MA_UD, T.MA_THE, U.TEN_UD, U.GIAMGIA, U.DIEUKIEN,
+           U.NGAY_BD, U.NGAY_KT
+    FROM dbo.UU_DAI U
+    LEFT JOIN dbo.THE_UU_DAI T ON T.MA_UD = U.MA_UD
+    WHERE (@MA_UD IS NULL OR U.MA_UD = @MA_UD)
+      AND (@MA_THE IS NULL OR T.MA_THE = @MA_THE)
+      AND (@TEN_UD IS NULL OR U.TEN_UD LIKE N'%' + @TEN_UD + N'%')
+    ORDER BY U.MA_UD, T.MA_THE;
 END;
+GO

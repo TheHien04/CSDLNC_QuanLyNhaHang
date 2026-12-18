@@ -1,0 +1,16 @@
+{
+  "name": "hana-sushi-platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.mjs",
+    "check": "node --check server.mjs && node --check scripts/create-staff-account.mjs && node --check app.js && node --check public-home.js && node --check i18n.js && node --check locale-vi.js && node --check locale-en.js && node --check locale-ja.js && node --check service-worker.js",
+    "provision:staff": "node --env-file=.env scripts/create-staff-account.mjs"
+  },
+  "dependencies": {
+    "mssql": "12.8.5"
+  }
+}

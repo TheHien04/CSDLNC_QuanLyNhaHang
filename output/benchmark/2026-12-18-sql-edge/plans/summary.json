@@ -1,0 +1,198 @@
+{
+  "engine": "Microsoft Azure SQL Edge Developer (RTM) - 15.0.2000.1574 (ARM64) ",
+  "rowCounts": {
+    "orders": "100000",
+    "invoices": "100000",
+    "reviews": "100000"
+  },
+  "dateRanges": {
+    "orders": [
+      "2023-12-23",
+      "2024-12-23"
+    ],
+    "invoices": [
+      "2023-12-23",
+      "2024-12-23"
+    ],
+    "reviews": [
+      "2023-12-23",
+      "2024-12-23"
+    ]
+  },
+  "measurements": {
+    "orders_by_customer_date": {
+      "before": [
+        {
+          "reads": 1570,
+          "cpu": 11,
+          "elapsed": 11
+        },
+        {
+          "reads": 1570,
+          "cpu": 11,
+          "elapsed": 11
+        },
+        {
+          "reads": 1570,
+          "cpu": 11,
+          "elapsed": 11
+        },
+        {
+          "reads": 1570,
+          "cpu": 11,
+          "elapsed": 11
+        },
+        {
+          "reads": 1570,
+          "cpu": 12,
+          "elapsed": 11
+        }
+      ],
+      "planCaptured": true,
+      "after": [
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        }
+      ],
+      "planAfterCaptured": true
+    },
+    "revenue_by_branch_date": {
+      "before": [
+        {
+          "reads": 1113,
+          "cpu": 14,
+          "elapsed": 14
+        },
+        {
+          "reads": 1113,
+          "cpu": 15,
+          "elapsed": 15
+        },
+        {
+          "reads": 1113,
+          "cpu": 15,
+          "elapsed": 15
+        },
+        {
+          "reads": 1113,
+          "cpu": 14,
+          "elapsed": 14
+        },
+        {
+          "reads": 1113,
+          "cpu": 14,
+          "elapsed": 14
+        }
+      ],
+      "planCaptured": true,
+      "after": [
+        {
+          "reads": 45,
+          "cpu": 4,
+          "elapsed": 4
+        },
+        {
+          "reads": 45,
+          "cpu": 5,
+          "elapsed": 4
+        },
+        {
+          "reads": 45,
+          "cpu": 4,
+          "elapsed": 4
+        },
+        {
+          "reads": 45,
+          "cpu": 4,
+          "elapsed": 4
+        },
+        {
+          "reads": 45,
+          "cpu": 4,
+          "elapsed": 4
+        }
+      ],
+      "planAfterCaptured": true
+    },
+    "reviews_by_customer_date": {
+      "before": [
+        {
+          "reads": 2253,
+          "cpu": 12,
+          "elapsed": 11
+        },
+        {
+          "reads": 2253,
+          "cpu": 11,
+          "elapsed": 12
+        },
+        {
+          "reads": 2253,
+          "cpu": 12,
+          "elapsed": 12
+        },
+        {
+          "reads": 2253,
+          "cpu": 11,
+          "elapsed": 11
+        },
+        {
+          "reads": 2253,
+          "cpu": 12,
+          "elapsed": 11
+        }
+      ],
+      "planCaptured": true,
+      "after": [
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        },
+        {
+          "reads": 3,
+          "cpu": 0,
+          "elapsed": 0
+        }
+      ],
+      "planAfterCaptured": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hana Sushi brand mark">
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="#ff826f"/>
+  <rect x="12" y="7" width="12" height="12" rx="4" fill="#ffb3a1"/>
+  <rect x="40" y="7" width="12" height="12" rx="4" fill="#ffb3a1"/>
+  <rect x="12" y="45" width="40" height="9" rx="4.5" fill="#273b59"/>
+  <rect x="15" y="19" width="34" height="30" rx="12" fill="#fff5e5"/>
+  <path d="M18 28c4-5 8-6 13-2 4-4 10-3 15 2v8H18z" fill="#273b59"/>
+  <rect x="25" y="24" width="18" height="5" rx="2.5" fill="#ef966d" transform="rotate(-8 25 24)"/>
+  <circle cx="26" cy="35" r="1.9" fill="#273b59"/><circle cx="38" cy="35" r="1.9" fill="#273b59"/>
+  <path d="M29 40q3 3 6 0" fill="none" stroke="#e68470" stroke-width="2" stroke-linecap="round"/>
+</svg>

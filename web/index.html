@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff7ef" />
+    <meta name="description" content="Hana Sushi — nền tảng vận hành nhà hàng và đặt món trực tuyến." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Hana Sushi — Restaurant, made lovely</title>
+    <link rel="icon" href="/brand.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/brand.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/locale-vi.js" defer></script>
+    <script src="/locale-en.js" defer></script>
+    <script src="/locale-ja.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/public-home.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#home" data-i18n="a11y.skipContent">Bỏ qua điều hướng</a>
+    <div id="networkStatus" class="network-status" role="status" aria-live="polite" hidden>
+      <span class="network-status-dot" aria-hidden="true"></span>
+      <span data-i18n="pwa.offline">Bạn đang ngoại tuyến. Dữ liệu nhà hàng và thao tác cần kết nối mạng.</span>
+    </div>
+    <div id="publicHome" class="public-home">
+      <div class="announcement-bar">
+        <span class="announcement-mark" aria-hidden="true"></span>
+        <span data-i18n="site.announcement">A little joy, carefully rolled.</span>
+        <button class="announcement-close" type="button" data-action="dismiss-announcement" data-i18n-aria="common.close" aria-label="Close">×</button>
+      </div>
+      <header class="public-header">
+        <a class="brand" href="#home" aria-label="Hana Sushi home" data-i18n-aria="site.homeLink">
+          <img class="brand-symbol" src="/brand.svg" alt="" />
+          <span class="brand-wordmark">hana<span>sushi</span></span>
+        </a>
+        <nav class="public-nav" aria-label="Main navigation" data-i18n-aria="site.navLabel">
+          <a href="#public-menu" data-i18n="site.menu">Menu</a>
+          <a href="#our-story" data-i18n="site.story">Our story</a>
+          <a href="#locations" data-i18n="site.locations">Locations</a>
+          <a href="#visit-faq" data-i18n="site.faq">Good to know</a>
+        </nav>
+        <div class="public-actions">
+          <label class="language-picker public-language-picker">
+            <span class="sr-only" data-i18n="language">Language</span><span aria-hidden="true">◎</span>
+            <select id="publicLanguageSelect" aria-label="Language" data-i18n-aria="language">
+              <option value="vi">VI</option><option value="en">EN</option><option value="ja">日本語</option>
+            </select>
+          </label>
+          <label class="language-picker currency-picker public-currency-picker" title="Indicative exchange rate" data-i18n-title="currency.rateNote">
+            <span class="sr-only" data-i18n="currency.select">Chọn tiền tệ hiển thị</span><span aria-hidden="true">¤</span>
+            <select id="publicCurrencySelect" aria-label="Choose display currency" data-i18n-aria="currency.select">
+              <option value="VND" data-i18n="currency.vnd">VND · ₫</option><option value="EUR" data-i18n="currency.eur">EUR · €</option><option value="JPY" data-i18n="currency.jpy">JPY · ¥</option>
+            </select>
+          </label>
+          <button class="public-signin" type="button" data-action="show-login" data-i18n="auth.signin">Sign in</button>
+          <button class="button button-primary public-order-button" type="button" data-action="show-login" aria-label="Order online" data-i18n-aria="site.orderOnline"><span data-i18n="site.orderOnline">Order online</span><span aria-hidden="true">↗</span></button>
+          <button class="public-menu-toggle icon-button" type="button" data-action="toggle-public-nav" aria-label="Open navigation" data-i18n-aria="site.openNavigation" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+      </header>
+
+        <main id="home" tabindex="-1">
+        <section class="public-hero">
+          <div class="hero-copy">
+            <p class="hero-eyebrow"><span class="eyebrow-line"></span><span data-i18n="site.heroEyebrow">A LITTLE HANA, A LOT OF HEART</span></p>
+            <h1 data-i18n="site.heroTitle">Good things<br />come <em>one roll</em><br />at a time.</h1>
+            <p class="hero-description" data-i18n="site.heroDescription">Thoughtful sushi, a table saved for you, and a little more joy in the everyday.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#public-menu"><span data-i18n="site.exploreMenu">Explore the menu</span><span aria-hidden="true">↗</span></a>
+              <button class="button button-quiet" type="button" data-action="show-login"><span data-i18n="site.reserveTable">Reserve a table</span><span aria-hidden="true">→</span></button>
+            </div>
+            <div class="hero-footnote"><span class="hero-footnote-dot"></span><span data-i18n="site.heroFootnote">Find your nearest Hana and plan your visit.</span></div>
+          </div>
+          <div class="hero-art-wrap">
+            <div class="hero-art-backdrop" aria-hidden="true"></div>
+            <div class="hero-art-frame"><img src="/sushi-hero.svg" alt="" /></div>
+            <div class="hero-stamp" aria-hidden="true"><span>HANA</span><small>すし</small></div>
+            <div class="hero-caption"><span class="caption-mark" aria-hidden="true">✳</span><span data-i18n="site.heroCaption">A table for every kind of day.</span></div>
+          </div>
+          <a class="scroll-cue" href="#public-menu"><span class="scroll-cue-line"></span><span data-i18n="site.scroll">SCROLL TO EXPLORE</span></a>
+        </section>
+
+        <section class="visit-rail" aria-label="Hana services" data-i18n-aria="site.servicesLabel">
+          <a href="#public-menu"><span class="rail-number">01</span><span data-i18n="site.railMenu">A menu to wander</span><span class="rail-arrow" aria-hidden="true">↗</span></a>
+          <a href="#locations"><span class="rail-number">02</span><span data-i18n="site.railLocations">A Hana near you</span><span class="rail-arrow" aria-hidden="true">↗</span></a>
+          <button type="button" data-action="show-login"><span class="rail-number">03</span><span data-i18n="site.railOrder">Order for your table</span><span class="rail-arrow" aria-hidden="true">↗</span></button>
+        </section>
+
+        <section id="public-menu" class="public-section menu-showcase">
+          <div class="section-heading">
+            <div><p class="section-kicker" data-i18n="site.menuEyebrow">FROM THE HANA KITCHEN</p><h2 data-i18n="site.menuTitle">A few things<br /><em>worth a first bite.</em></h2></div>
+            <div class="section-aside"><p data-i18n="site.menuDescription">Take a look around. The menu and prices shown here come from your selected Hana location.</p><label class="branch-select-wrap"><span data-i18n="site.chooseLocation">Choose a location</span><select id="publicBranchSelect" aria-label="Choose a location" data-i18n-aria="site.chooseLocation" disabled><option value="" data-i18n="site.allLocations">All locations</option></select></label></div>
+          </div>
+          <div id="publicMenuGrid" class="public-menu-grid" aria-live="polite"><div class="public-empty"><span class="empty-dish-shape" aria-hidden="true"></span><p data-i18n="site.menuLoading">Loading the Hana menu…</p></div></div>
+          <div class="section-bottom-line"><span data-i18n="site.menuNote">Prices and availability may vary by location.</span><button class="text-link" type="button" data-action="show-login"><span data-i18n="site.fullMenu">View the full menu</span><span aria-hidden="true">↗</span></button></div>
+        </section>
+
+        <section id="our-story" class="story-section">
+          <div class="story-art" aria-hidden="true">
+            <div class="story-tile tile-coral"></div><div class="story-tile tile-mint"></div><div class="story-tile tile-yellow"></div>
+            <div class="story-plate"><img src="/sushi-hero.svg" alt="" /></div>
+            <span class="story-scribble">いただきます</span>
+          </div>
+          <div class="story-copy">
+            <p class="section-kicker" data-i18n="site.storyEyebrow">OUR LITTLE CORNER OF JAPAN</p>
+            <h2 data-i18n="site.storyTitle">Made with care.<br /><em>Shared with joy.</em></h2>
+            <p data-i18n="site.storyDescription">Hana is a place to slow down, share a favorite, and find something new. We bring the details together so your visit feels simple from the first hello.</p>
+            <a class="text-link story-link" href="#visit-faq"><span data-i18n="site.storyLink">A little more about visiting Hana</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <span class="story-index" aria-hidden="true">H / 01</span>
+        </section>
+
+        <section class="promise-section">
+          <div class="promise-heading"><p class="section-kicker" data-i18n="site.promiseEyebrow">THE HANA WAY</p><h2 data-i18n="site.promiseTitle">The little details<br />make the difference.</h2></div>
+          <div class="promise-grid">
+            <article class="promise-card"><span class="promise-number">01</span><span class="promise-icon icon-menu" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="8" width="30" height="33" rx="9"/><path d="M17 18h14M17 24h14M17 30h9"/></svg></span><h3 data-i18n="site.promiseMenuTitle">Know what's on the menu</h3><p data-i18n="site.promiseMenuBody">Browse dishes and current prices before you choose a location or place an order.</p></article>
+            <article class="promise-card"><span class="promise-number">02</span><span class="promise-icon icon-pin" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M37 20c0 10-13 21-13 21S11 30 11 20a13 13 0 1 1 26 0Z"/><circle cx="24" cy="20" r="4"/></svg></span><h3 data-i18n="site.promiseLocationTitle">Find your Hana</h3><p data-i18n="site.promiseLocationBody">See each location's address, opening hours, and contact number in one place.</p></article>
+            <article class="promise-card"><span class="promise-number">03</span><span class="promise-icon icon-heart" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39S7 29 7 17a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22Z"/><path d="M17 23h5l3-6 4 13 3-7h4"/></svg></span><h3 data-i18n="site.promiseVisitTitle">Plan your visit with ease</h3><p data-i18n="site.promiseVisitBody">Choose a table time or order online with the location and service details close at hand.</p></article>
+          </div>
+        </section>
+
+        <section id="locations" class="locations-section public-section">
+          <div class="section-heading location-heading"><div><p class="section-kicker" data-i18n="site.locationEyebrow">COME SAY HELLO</p><h2 data-i18n="site.locationTitle">Find your<br /><em>nearest Hana.</em></h2></div><p data-i18n="site.locationDescription">Choose a location to see its address, hours, and ways to reach us.</p></div>
+          <div id="publicLocations" class="locations-grid" aria-live="polite"><div class="public-empty"><span class="location-pin-art" aria-hidden="true">⌖</span><p data-i18n="site.locationsLoading">Finding Hana locations…</p></div></div>
+        </section>
+
+        <section class="reservation-cta">
+          <div class="cta-spark cta-spark-one" aria-hidden="true">✳</div><div class="cta-spark cta-spark-two" aria-hidden="true">✦</div>
+          <div><p class="section-kicker" data-i18n="site.ctaEyebrow">MAKE A LITTLE ROOM FOR HANA</p><h2 data-i18n="site.ctaTitle">Your table<br />is waiting.</h2><p data-i18n="site.ctaBody">Choose a location and send us a reservation request. We’ll take it from there.</p></div>
+          <button class="button button-light" type="button" data-action="show-login"><span data-i18n="site.reserveTable">Reserve a table</span><span aria-hidden="true">↗</span></button>
+        </section>
+
+        <section id="visit-faq" class="faq-section public-section">
+          <div class="faq-intro"><p class="section-kicker" data-i18n="site.faqEyebrow">BEFORE YOU VISIT</p><h2 data-i18n="site.faqTitle">Good to<br /><em>know.</em></h2><p data-i18n="site.faqIntro">A few helpful details to make your Hana visit easier.</p></div>
+          <div class="faq-list">
+            <details><summary data-i18n="site.faqOrderQ">How do I order online?</summary><p data-i18n="site.faqOrderA">Choose a location, browse its menu, and sign in to add dishes and submit your delivery address.</p></details>
+            <details><summary data-i18n="site.faqBookingQ">How do reservations work?</summary><p data-i18n="site.faqBookingA">Sign in, choose a location and time, then send a request. The restaurant team can confirm it from the booking list.</p></details>
+            <details><summary data-i18n="site.faqAllergyQ">Where can I ask about ingredients or allergies?</summary><p data-i18n="site.faqAllergyA">Ingredient details can change. Please contact your chosen location before ordering if you have an allergy or dietary question.</p></details>
+            <details><summary data-i18n="site.faqCookieQ">What cookies does this website use?</summary><p data-i18n="site.faqCookieA">Only a necessary sign-in session cookie is used when you log in. We do not use advertising or analytics cookies.</p></details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="public-footer">
+        <div class="footer-main"><div class="footer-brand-col"><a class="brand" href="#home"><img class="brand-symbol" src="/brand.svg" alt="" /><span class="brand-wordmark">hana<span>sushi</span></span></a><p data-i18n="site.footerMessage">A little joy in every visit.</p></div>
+          <div class="footer-links"><div><span class="footer-label" data-i18n="site.footerExplore">EXPLORE</span><a href="#public-menu" data-i18n="site.menu">Menu</a><a href="#our-story" data-i18n="site.story">Our story</a><a href="#locations" data-i18n="site.locations">Locations</a></div><div><span class="footer-label" data-i18n="site.footerVisit">YOUR VISIT</span><button type="button" data-action="show-login" data-i18n="site.reserveTable">Reserve a table</button><button type="button" data-action="show-login" data-i18n="site.orderOnline">Order online</button><button type="button" data-action="cookie-info" data-i18n="site.cookieSettings">Cookie & privacy</button></div></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Hana Sushi</span><span data-i18n="site.footerMade">Made with care, served with joy.</span><a href="mailto:hello@hanasushi.vn" data-i18n="footer.support">Contact us</a></div>
+      </footer>
+    </div>
+
+    <div id="authScreen" class="auth-screen" hidden>
+      <a class="skip-link" href="#loginForm" data-i18n="a11y.skipSignIn">Bỏ qua đến đăng nhập</a>
+      <header class="auth-topbar">
+        <a class="brand" href="/" aria-label="Hana Sushi — home" data-i18n-aria="site.homeLink">
+          <img class="brand-symbol" src="/brand.svg" alt="" />
+          <span class="brand-wordmark">hana<span>sushi</span></span>
+        </a>
+        <label class="language-picker">
+          <span class="sr-only" data-i18n="language">Ngôn ngữ</span>
+          <span aria-hidden="true">◎</span>
+          <select id="languageSelect" aria-label="Language" data-i18n-aria="language">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </label>
+        <label class="language-picker currency-picker" title="Indicative exchange rate" data-i18n-title="currency.rateNote">
+          <span class="sr-only" data-i18n="currency.select">Chọn tiền tệ hiển thị</span><span aria-hidden="true">¤</span>
+          <select id="currencySelect" aria-label="Choose display currency" data-i18n-aria="currency.select">
+            <option value="VND" data-i18n="currency.vnd">VND · ₫</option><option value="EUR" data-i18n="currency.eur">EUR · €</option><option value="JPY" data-i18n="currency.jpy">JPY · ¥</option>
+          </select>
+        </label>
+        <button class="button button-quiet auth-back-link" type="button" data-action="back-home" aria-label="Back to website" data-i18n-aria="site.backToWebsite"><span aria-hidden="true">←</span><span data-i18n="site.backToWebsite">Back to website</span></button>
+      </header>
+
+      <main class="auth-main">
+        <section class="welcome-panel" aria-labelledby="welcomeTitle">
+          <div class="welcome-sticker sticker-one" aria-hidden="true">✦</div>
+          <div class="welcome-sticker sticker-two" aria-hidden="true">✿</div>
+          <p class="kicker"><span class="kicker-dot"></span><span data-i18n="auth.kicker">NHÀ HÀNG CỦA BẠN, DỄ THƯƠNG HƠN MỖI NGÀY</span></p>
+          <h1 id="welcomeTitle" data-i18n="auth.headline">Vận hành vui vẻ.<br /><em>Ăn ngon mỗi ngày.</em></h1>
+          <p class="welcome-copy" data-i18n="auth.description">Thực đơn, đơn hàng và đặt bàn — gọn gàng trong một không gian nhỏ xinh dành cho đội ngũ của bạn.</p>
+          <div class="mascot-wrap" aria-hidden="true">
+            <svg class="mascot" viewBox="0 0 470 360" role="presentation">
+              <ellipse cx="241" cy="323" rx="153" ry="19" fill="#e7cabd" opacity=".65" />
+              <g class="floating-block block-yellow">
+                <rect x="354" y="100" width="61" height="61" rx="16" fill="#ffd36e" />
+                <rect x="363" y="89" width="15" height="15" rx="5" fill="#ffe3a2" />
+                <rect x="390" y="89" width="15" height="15" rx="5" fill="#ffe3a2" />
+                <path d="M373 126h4m15 0h4" stroke="#72543b" stroke-width="4" stroke-linecap="round" />
+                <path d="M381 135q5 6 10 0" fill="none" stroke="#cf7868" stroke-width="3" stroke-linecap="round" />
+              </g>
+              <g class="floating-block block-green">
+                <rect x="49" y="145" width="58" height="58" rx="15" fill="#9bd6bd" />
+                <rect x="57" y="135" width="14" height="14" rx="5" fill="#c3eed6" />
+                <rect x="83" y="135" width="14" height="14" rx="5" fill="#c3eed6" />
+                <circle cx="68" cy="173" r="3" fill="#526958" /><circle cx="88" cy="173" r="3" fill="#526958" />
+                <path d="M73 183q5 5 10 0" fill="none" stroke="#6f8a70" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <g class="main-mascot">
+                <rect x="123" y="182" width="224" height="124" rx="34" fill="#283956" />
+                <rect x="139" y="149" width="192" height="143" rx="36" fill="#f4f0df" />
+                <path d="M145 209c13-23 31-36 52-39 18-2 31 8 40 20 12-19 29-26 49-20 17 5 30 18 45 38v36H145z" fill="#263b59" />
+                <rect x="178" y="178" width="114" height="26" rx="13" fill="#ed7d65" transform="rotate(-7 178 178)" />
+                <path d="M166 231c0-7 5-12 12-12s12 5 12 12-5 12-12 12-12-5-12-12Zm81 0c0-7 5-12 12-12s12 5 12 12-5 12-12 12-12-5-12-12Z" fill="#34425a" />
+                <path d="M208 250q13 13 26 0" fill="none" stroke="#e98270" stroke-width="6" stroke-linecap="round" />
+                <circle cx="157" cy="247" r="8" fill="#f3aaa0" opacity=".8" /><circle cx="305" cy="247" r="8" fill="#f3aaa0" opacity=".8" />
+                <rect x="152" y="126" width="53" height="34" rx="15" fill="#8ac1a2" transform="rotate(-13 152 126)" />
+                <rect x="268" y="128" width="45" height="30" rx="14" fill="#8ac1a2" transform="rotate(13 268 128)" />
+                <rect x="151" y="119" width="17" height="14" rx="5" fill="#bce2c8" transform="rotate(-13 151 119)" />
+                <rect x="180" y="112" width="17" height="14" rx="5" fill="#bce2c8" transform="rotate(-13 180 112)" />
+                <rect x="273" y="120" width="16" height="14" rx="5" fill="#bce2c8" transform="rotate(13 273 120)" />
+                <rect x="299" y="126" width="16" height="14" rx="5" fill="#bce2c8" transform="rotate(13 299 126)" />
+                <rect x="164" y="288" width="44" height="27" rx="10" fill="#ffd36e" />
+                <rect x="264" y="288" width="44" height="27" rx="10" fill="#ffd36e" />
+              </g>
+              <g class="sparkles" fill="#ed9b69"><path d="m117 94 5 13 13 5-13 5-5 13-5-13-13-5 13-5z" /><path d="m335 198 4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /></g>
+              <path d="M85 274q13-10 26 0m270-110q10-8 20 0" fill="none" stroke="#e5a285" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="welcome-note"><span class="note-emoji">🍣</span><span data-i18n="auth.note">Mỗi món ngon bắt đầu từ một đội ngũ vui vẻ.</span></div>
+        </section>
+
+        <section class="auth-card-wrap" aria-label="Account sign-in" data-i18n-aria="auth.signinRegion">
+          <div class="auth-card">
+            <div class="mobile-brand">
+              <img class="brand-symbol" src="/brand.svg" alt="" />
+              <span class="brand-wordmark">hana<span>sushi</span></span>
+            </div>
+            <div class="auth-heading">
+              <span class="heading-emoji" aria-hidden="true">🍙</span>
+              <p class="eyebrow" data-i18n="auth.welcome">CHÀO MỪNG BẠN TRỞ LẠI</p>
+              <h2 data-i18n="auth.signinTitle">Đăng nhập tài khoản</h2>
+              <p data-i18n="auth.signinSubtitle">Tiếp tục chăm sóc nhà hàng của bạn nhé.</p>
+            </div>
+            <form id="loginForm" class="form-stack" autocomplete="on" tabindex="-1">
+              <label for="loginEmail" data-i18n="auth.email">Email</label>
+              <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="ten@nhahang.vn" data-i18n-placeholder="auth.emailPlaceholder" required maxlength="254" />
+              <div class="label-row"><label for="loginPassword" data-i18n="auth.password">Mật khẩu</label><a href="#" id="forgotPassword" data-i18n="auth.forgot">Quên mật khẩu?</a></div>
+              <div class="password-wrap">
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="••••••••••" required minlength="8" maxlength="128" />
+                <button class="text-button" id="togglePassword" type="button" aria-label="Show password" data-i18n="auth.show" data-i18n-aria="auth.show">Hiện</button>
+              </div>
+              <p id="authError" class="form-message" role="alert" hidden></p>
+              <button class="button button-primary button-wide" type="submit"><span data-i18n="auth.signin">Đăng nhập</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="auth-divider"><span></span><small data-i18n="auth.newHere">LẦN ĐẦU ĐẾN HANA?</small><span></span></div>
+            <button id="openRegister" class="button button-secondary button-wide" type="button"><span data-i18n="auth.createAccount">Tạo tài khoản khách hàng</span><span aria-hidden="true">✦</span></button>
+            <p class="auth-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="auth.privacy">Thông tin của bạn được bảo vệ và chỉ dùng để phục vụ đơn hàng.</span></p>
+          </div>
+          <footer class="auth-footer"><span>© 2026 Hana Sushi</span><a href="mailto:hello@hanasushi.vn" data-i18n="footer.support">Cần hỗ trợ?</a></footer>
+        </section>
+      </main>
+    </div>
+
+    <div id="appShell" class="app-shell" hidden>
+      <a class="skip-link" href="#pageContent" data-i18n="a11y.skipContent">Bỏ qua điều hướng</a>
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-head">
+          <a class="brand" href="#overview" data-action="navigate" data-view="overview" aria-label="Hana Sushi" data-i18n-aria="site.homeLink">
+            <img class="brand-symbol" src="/brand.svg" alt="" />
+            <span class="brand-wordmark">hana<span>sushi</span></span>
+          </a>
+          <button class="icon-button mobile-close" type="button" data-action="close-sidebar" aria-label="Close navigation" data-i18n-aria="nav.closeNavigation">×</button>
+        </div>
+        <button id="branchSwitcher" class="branch-switcher" type="button" aria-label="Select restaurant branch" data-i18n-aria="nav.selectBranch">
+          <span class="branch-emoji">🏮</span>
+          <span><small data-i18n="nav.branch">CHI NHÁNH ĐANG CHỌN</small><strong id="branchName">—</strong></span>
+          <span class="branch-chevron">⌄</span>
+        </button>
+        <nav id="sideNav" class="side-nav" aria-label="Main navigation" data-i18n-aria="site.navLabel"></nav>
+        <div class="sidebar-bottom">
+          <div class="support-card"><span class="support-icon">✿</span><span><strong data-i18n="nav.support">Cần tụi mình giúp?</strong><small data-i18n="nav.supportSub">Đội ngũ Hana luôn ở đây.</small></span><a href="mailto:hello@hanasushi.vn" aria-label="Contact support" data-i18n-aria="footer.support">↗</a></div>
+          <button id="installAppButton" class="install-app-button" type="button" data-action="install-app" hidden>
+            <span aria-hidden="true">↓</span><span data-i18n="pwa.install">Cài Hana trên thiết bị</span>
+          </button>
+          <div class="profile-row">
+            <span id="profileAvatar" class="profile-avatar">H</span>
+            <span class="profile-copy"><strong id="profileName">—</strong><small id="profileRole">—</small></span>
+            <button class="icon-button profile-more" type="button" data-action="account-menu" aria-label="Account menu" data-i18n-aria="nav.accountMenu">···</button>
+          </div>
+        </div>
+      </aside>
+      <div id="sidebarScrim" class="sidebar-scrim" data-action="close-sidebar"></div>
+      <main id="mainContent" class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button menu-toggle" type="button" data-action="open-sidebar" aria-label="Open navigation" data-i18n-aria="site.openNavigation" aria-controls="sidebar" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="breadcrumb"><span data-i18n="nav.home">Trang chính</span><b aria-hidden="true">/</b><strong id="currentSection">Tổng quan</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <label class="top-search" for="globalSearch"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Tìm trong Hana..." data-i18n-placeholder="common.search" autocomplete="off" /><kbd>⌘ / Ctrl K</kbd></label>
+            <label class="language-picker language-picker-top"><span class="sr-only" data-i18n="language">Ngôn ngữ</span><span aria-hidden="true">◎</span><select id="appLanguageSelect" aria-label="Language" data-i18n-aria="language"><option value="vi">VI</option><option value="en">EN</option><option value="ja">日本語</option></select></label>
+            <label class="language-picker currency-picker currency-picker-top" title="Indicative exchange rate" data-i18n-title="currency.rateNote"><span class="sr-only" data-i18n="currency.select">Chọn tiền tệ hiển thị</span><span aria-hidden="true">¤</span><select id="appCurrencySelect" aria-label="Choose display currency" data-i18n-aria="currency.select"><option value="VND" data-i18n="currency.vnd">VND · ₫</option><option value="EUR" data-i18n="currency.eur">EUR · €</option><option value="JPY" data-i18n="currency.jpy">JPY · ¥</option></select></label>
+            <button class="account-chip" type="button" data-action="account-menu"><span id="accountInitials">H</span><strong id="accountDisplayName">—</strong><span aria-hidden="true">⌄</span></button>
+          </div>
+        </header>
+        <div id="pageContent" class="page-content" tabindex="-1" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <dialog id="modal" class="modal">
+      <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Close" data-i18n-aria="common.close">×</button></form>
+      <div id="modalContent"></div>
+    </dialog>
+    <div id="connectionNotice" class="connection-notice" role="status" aria-live="polite" hidden></div>
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

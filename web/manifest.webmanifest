@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Hana Sushi | Restaurant workspace",
+  "short_name": "Hana Sushi",
+  "description": "A playful workspace for Hana Sushi menus, orders, reservations, and reports.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7ee",
+  "theme_color": "#fff7ee",
+  "icons": [
+    {
+      "src": "/brand.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
