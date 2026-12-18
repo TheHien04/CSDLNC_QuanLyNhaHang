@@ -1,3 +1,4 @@
 .env
+.local-preview-account
 node_modules/
 npm-debug.log*

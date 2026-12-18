@@ -15,7 +15,7 @@ Hana Sushi combines a multi-branch restaurant database, a guest-facing ordering 
 
 ## Interface gallery
 
-The screenshots below were captured from the running local website. Menu and location screens show the actual API-unavailable state; no restaurant records or dashboard figures have been fabricated.
+The screenshots below were captured from the running local website. Screens 02 and 04 preserve the service-unavailable fallback shown when the database API is offline. Screens 13–16 show authenticated staff pages connected to the local SQL Edge database and seeded sample records. Those records are for demonstration only and do not represent live restaurant operations. The Reports page has no invoices in the current seed set, so its invoice-based metrics correctly show an empty state.
 
 <details><summary>01 · English home page</summary>
 
@@ -89,7 +89,29 @@ The screenshots below were captured from the running local website. Menu and loc
 
 </details>
 
-**Signed-in workspace screenshots are not available from this capture environment.** The local API health endpoint currently returns `DATABASE_UNAVAILABLE`, so authentication and database-backed staff/customer pages cannot be opened. Connect the project SQL Server and use a provisioned account to capture those real screens.
+<details><summary>13 · Staff overview with seeded sample data</summary>
+
+![Authenticated staff overview with sample data](docs/screenshots/13-overview-en.png)
+
+</details>
+
+<details><summary>14 · Order queue and status controls</summary>
+
+![Authenticated order queue](docs/screenshots/14-orders-en.png)
+
+</details>
+
+<details><summary>15 · Reservation queue</summary>
+
+![Authenticated reservation queue](docs/screenshots/15-reservations-en.png)
+
+</details>
+
+<details><summary>16 · Invoice-based reports and empty state</summary>
+
+![Authenticated restaurant reports](docs/screenshots/16-reports-en.png)
+
+</details>
 
 ## Repository layout
 
