@@ -15,7 +15,7 @@ Hana Sushi combines a multi-branch restaurant database, a guest-facing ordering 
 
 ## Interface gallery
 
-The screenshots below were captured from the running local website. Screens 02 and 04 preserve the service-unavailable fallback shown when the database API is offline. Screens 13–16 show authenticated staff pages connected to the local SQL Edge database and seeded sample records. Those records are for demonstration only and do not represent live restaurant operations. The Reports page has no invoices in the current seed set, so its invoice-based metrics correctly show an empty state.
+The screenshots below were captured from the running local website. Screens 02 and 04 preserve the service-unavailable fallback shown when the database API is offline. Screens 13–16 show authenticated staff pages connected to the local SQL Server database with seeded sample records. The Overview and Reports pages default to all recorded history so the available sample data is visible immediately. The latest seeded activity is December 22, 2024; current-day and current-month metrics therefore show zero. These records are for demonstration only and do not represent live restaurant operations.
 
 <details><summary>01 · English home page</summary>
 
@@ -89,9 +89,9 @@ The screenshots below were captured from the running local website. Screens 02 a
 
 </details>
 
-<details><summary>13 · Staff overview with seeded sample data</summary>
+<details><summary>13 · Staff overview with historical revenue trends</summary>
 
-![Authenticated staff overview with sample data](docs/screenshots/13-overview-en.png)
+![Authenticated staff overview with all-time revenue chart and recent orders](docs/screenshots/13-overview-en.png)
 
 </details>
 
@@ -107,9 +107,9 @@ The screenshots below were captured from the running local website. Screens 02 a
 
 </details>
 
-<details><summary>16 · Invoice-based reports and empty state</summary>
+<details><summary>16 · Invoice-based revenue report and top dishes</summary>
 
-![Authenticated restaurant reports](docs/screenshots/16-reports-en.png)
+![Authenticated restaurant report with invoiced totals, revenue chart, and top dishes](docs/screenshots/16-reports-en.png)
 
 </details>
 

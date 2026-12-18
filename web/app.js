@@ -18,7 +18,7 @@ const state = {
   publicHomeLoaded: false,
   connectionNoticeKey: null,
   connectionNoticeRetry: true,
-  period: "week",
+  period: "all",
   pageData: null,
   search: "",
   category: "all",
@@ -429,7 +429,9 @@ function revenueChart(series = [], period = "week") {
     const barHeight = Math.max(5, (amount / max) * (bottom - top));
     const x = left + index * step + step * .25;
     const y = bottom - barHeight;
-    const date = dateTime(item.date, period === "month" ? { day: "numeric" } : { weekday: "short" });
+    const date = dateTime(item.date, period === "all"
+      ? { month: "short", year: "2-digit" }
+      : period === "month" ? { day: "numeric" } : { weekday: "short" });
     return `<rect class="${index === series.length - 1 ? "bar-main" : "bar-soft"}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(step * .5).toFixed(1)}" height="${barHeight.toFixed(1)}" rx="7"><title>${esc(date)} · ${esc(money(amount))}</title></rect><text x="${(x + step * .25).toFixed(1)}" y="202" text-anchor="middle">${esc(date)}</text>`;
   }).join("");
   return `<div class="chart-frame"><svg class="bar-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${t("dashboard.revenueChart")}"><line class="grid-line" x1="34" y1="38" x2="610" y2="38"/><line class="grid-line" x1="34" y1="82" x2="610" y2="82"/><line class="grid-line" x1="34" y1="126" x2="610" y2="126"/><line class="grid-line" x1="34" y1="178" x2="610" y2="178"/><text x="0" y="41">${esc(money(max))}</text><text x="0" y="181">0</text>${bars}</svg></div>`;
@@ -437,7 +439,7 @@ function revenueChart(series = [], period = "week") {
 
 function renderOverview(payload) {
   const accountName = esc(state.account?.name || "");
-  const actions = `<select class="date-select" data-action="period"><option value="week" ${state.period === "week" ? "selected" : ""}>${t("common.week")}</option><option value="month" ${state.period === "month" ? "selected" : ""}>${t("common.month")}</option></select><button class="button button-secondary" type="button" data-action="export-orders">${icon("download")} ${t("common.export")}</button>`;
+  const actions = `<select class="date-select" data-action="period"><option value="all" ${state.period === "all" ? "selected" : ""}>${t("common.allTime")}</option><option value="week" ${state.period === "week" ? "selected" : ""}>${t("common.week")}</option><option value="month" ${state.period === "month" ? "selected" : ""}>${t("common.month")}</option></select><button class="button button-secondary" type="button" data-action="export-orders">${icon("download")} ${t("common.export")}</button>`;
   const metrics = `<div class="metric-grid">${metricCard("dashboard.revenue", money(payload.revenueToday), `<strong>${Number(payload.revenueChange || 0).toLocaleString(window.HanaI18n.getLocale())}%</strong> ${t("dashboard.vsYesterday")}`, "🪙")}${metricCard("dashboard.orders", payload.ordersInProgress ?? 0, `${payload.onlineOrders ?? 0} ${t("orders.channel.online")}`, "📦")}${metricCard("dashboard.average", money(payload.averageOrderValue), t("dashboard.thisMonth"), "🍡")}${metricCard("dashboard.customers", payload.newCustomers ?? 0, t("dashboard.thisMonth"), "🌷")}</div>`;
   const freshness = payload.lastActivityDate
     ? t("dashboard.dataAsOf", { date: dateTime(payload.lastActivityDate, { dateStyle: "medium" }) })
@@ -449,7 +451,7 @@ function renderOverview(payload) {
   const top = (payload.topDishes || []).slice(0, 4).map((dish, index) => `<div class="top-dish"><span class="top-dish-art" aria-hidden="true">${["🍣", "🍜", "🍤", "🍮"][index % 4]}</span><span class="top-dish-copy"><strong>${esc(localContent("dish", dish.name))}</strong><small>${Number(dish.quantity || 0)} ${t("common.quantity").toLowerCase()}</small></span><strong class="top-dish-price">${esc(money(dish.price))}</strong></div>`).join("") || `<div class="empty-state">${t("common.noResults")}</div>`;
   const orders = (payload.recentOrders || []).slice(0, 5);
   return `${heading("dashboard.kicker", t("dashboard.title", { name: accountName }), "dashboard.subtitle", actions)}<p class="data-freshness" role="note">${esc(freshness)}</p>${metrics}
-    <div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2>${t("dashboard.revenueChart")}</h2><p>${t(state.period === "month" ? "common.month" : "common.week")}</p></div><div class="chart-caption"><span><i class="legend-dot"></i>${t("analytics.revenue")}</span></div></div>${revenueChart(payload.revenueSeries || [], state.period)}</section>
+    <div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2>${t("dashboard.revenueChart")}</h2><p>${t(state.period === "all" ? "common.allTime" : state.period === "month" ? "common.month" : "common.week")}</p></div><div class="chart-caption"><span><i class="legend-dot"></i>${t("analytics.revenue")}</span></div></div>${revenueChart(payload.revenueSeries || [], state.period)}</section>
     <div class="side-stack"><section class="panel"><div class="panel-head"><div><h2>${t("dashboard.orderStatus")}</h2><p>${t("common.today")}</p></div></div><div class="status-list">${statusMarkup}</div></section><section class="panel"><div class="panel-head"><div><h2>${t("dashboard.topDishes")}</h2></div><button class="text-link" data-action="navigate" data-view="menu">${t("dashboard.seeAll")} →</button></div><div class="top-dishes">${top}</div></section></div></div>
     <section class="panel table-panel"><div class="panel-head"><div><h2>${t("dashboard.recentOrders")}</h2><p>${t("orders.subtitle")}</p></div><button class="text-link" data-action="navigate" data-view="orders">${t("dashboard.seeAll")} →</button></div>${ordersTable(orders, false)}</section>`;
 }
@@ -549,10 +551,10 @@ function renderBookings(customerMode) {
 
 function renderAnalytics(payload) {
   const dishes = payload.topDishes || [];
-  const periodLabel = payload.period === "month" ? t("common.month") : t("common.week");
+  const periodLabel = t(payload.period === "all" ? "common.allTime" : payload.period === "month" ? "common.month" : "common.week");
   const metrics = `<div class="metric-grid">${metricCard("analytics.invoiceTotal", money(payload.invoiceTotal), periodLabel, "🪙")}${metricCard("analytics.invoiceCount", payload.invoiceCount || 0, periodLabel, "🧾")}${metricCard("analytics.averageInvoice", money(payload.averageInvoice), periodLabel, "🍡")}${metricCard("analytics.onlineOrders", payload.onlineOrderCount || 0, periodLabel, "📦")}</div>`;
   const table = dishes.length ? `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>${t("menu.dishName")}</th><th>${t("menu.category")}</th><th>${t("common.quantity")}</th><th>${t("analytics.revenue")}</th></tr></thead><tbody>${dishes.map((dish) => `<tr><td><strong>${esc(localContent("dish", dish.name))}</strong></td><td>${categoryLabel(dish.category)}</td><td>${dish.quantity || 0}</td><td><strong>${esc(money(dish.revenue || 0))}</strong></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty-state">${t("common.noResults")}</div>`;
-  const exportAction = `<select class="date-select" data-action="period"><option value="week" ${state.period === "week" ? "selected" : ""}>${t("common.week")}</option><option value="month" ${state.period === "month" ? "selected" : ""}>${t("common.month")}</option></select><button class="button button-secondary" data-action="export-report">${icon("download")} ${t("common.export")}</button>`;
+  const exportAction = `<select class="date-select" data-action="period"><option value="all" ${state.period === "all" ? "selected" : ""}>${t("common.allTime")}</option><option value="week" ${state.period === "week" ? "selected" : ""}>${t("common.week")}</option><option value="month" ${state.period === "month" ? "selected" : ""}>${t("common.month")}</option></select><button class="button button-secondary" data-action="export-report">${icon("download")} ${t("common.export")}</button>`;
   return `${heading("analytics.kicker", t("analytics.title"), "analytics.subtitle", exportAction)}${metrics}<div class="analytics-grid"><section class="panel"><div class="panel-head"><div><h2>${t("dashboard.revenueChart")}</h2><p>${periodLabel}</p></div></div>${revenueChart(payload.revenueSeries || [], state.period)}</section><section class="panel"><div class="panel-head"><div><h2>${t("analytics.branchRevenue")}</h2></div></div>${(payload.branches || []).map((branch) => `<div class="booking-row"><strong>${esc(localContent("branch", branch.name))}</strong><b>${esc(money(branch.revenue))}</b></div>`).join("") || `<div class="empty-state">${t("common.noResults")}</div>`}</section></div><section class="panel table-panel"><div class="panel-head"><div><h2>${t("analytics.topItems")}</h2></div></div>${table}</section>`;
 }
 
@@ -832,7 +834,7 @@ function bindEvents() {
   document.addEventListener("change", (event) => {
     if (event.target.dataset.action === "order-status") changeOrderStatus(event.target.dataset.id, event.target.value, event.target);
     if (event.target.dataset.action === "period") {
-      state.period = event.target.value === "month" ? "month" : "week";
+      state.period = ["month", "all"].includes(event.target.value) ? event.target.value : "week";
       const route = state.view === "analytics" ? "/reports/revenue" : "/dashboard";
       api(`${route}?branchId=${encodeURIComponent(state.branchId || "")}&period=${encodeURIComponent(state.period)}`)
         .then((data) => { state.pageData = data; renderPage(); })

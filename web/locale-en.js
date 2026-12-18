@@ -99,7 +99,7 @@ window.HanaLocales.en = {
     "dashboard.customers": "New customers",
     "dashboard.vsYesterday": "vs. yesterday",
     "dashboard.thisMonth": "this month",
-    "dashboard.revenueChart": "Daily invoiced totals",
+    "dashboard.revenueChart": "Invoiced totals over time",
     "dashboard.orderStatus": "Order status",
     "dashboard.topDishes": "Guest favorites",
     "dashboard.recentOrders": "Recent orders",

@@ -99,7 +99,7 @@ window.HanaLocales.vi = {
     "dashboard.customers": "Khách hàng mới",
     "dashboard.vsYesterday": "so với hôm qua",
     "dashboard.thisMonth": "trong tháng này",
-    "dashboard.revenueChart": "Tổng hóa đơn theo ngày",
+    "dashboard.revenueChart": "Tổng hóa đơn theo thời gian",
     "dashboard.orderStatus": "Tình trạng đơn hàng",
     "dashboard.topDishes": "Món được yêu thích",
     "dashboard.recentOrders": "Đơn hàng gần đây",

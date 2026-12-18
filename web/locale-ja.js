@@ -99,7 +99,7 @@ window.HanaLocales.ja = {
     "dashboard.customers": "新規のお客様",
     "dashboard.vsYesterday": "前日比",
     "dashboard.thisMonth": "今月",
-    "dashboard.revenueChart": "日別請求合計",
+    "dashboard.revenueChart": "期間別の請求合計",
     "dashboard.orderStatus": "注文状況",
     "dashboard.topDishes": "人気メニュー",
     "dashboard.recentOrders": "最近の注文",

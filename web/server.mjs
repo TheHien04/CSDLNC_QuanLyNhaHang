@@ -359,12 +359,31 @@ async function getBookings(account, branchId) {
 
 async function getRevenue(period, branchId) {
   const pool = await getPool();
-  const selectedPeriod = period === "month" ? "month" : "week";
+  const selectedPeriod = ["week", "month", "all"].includes(period) ? period : "week";
   const reportRequest = () => pool.request()
     .input("branchId", sql.Char(10), branchId)
     .input("period", sql.VarChar(8), selectedPeriod);
-  const [seriesResult, invoiceResult, topResult, branchResult, orderResult] = await Promise.all([
-    reportRequest().query(`;WITH Calendar AS (
+  const seriesQuery = selectedPeriod === "all" ? `;WITH Bounds AS (
+        SELECT MIN(DATEFROMPARTS(YEAR(H.NGAY_LAP), MONTH(H.NGAY_LAP), 1)) AS firstMonth,
+               MAX(DATEFROMPARTS(YEAR(H.NGAY_LAP), MONTH(H.NGAY_LAP), 1)) AS lastMonth
+        FROM dbo.HOA_DON H
+        WHERE (@branchId IS NULL OR H.MA_CHINHANH = @branchId)
+      ), Calendar AS (
+        SELECT firstMonth AS revenueDate FROM Bounds WHERE firstMonth IS NOT NULL
+        UNION ALL
+        SELECT DATEADD(month, 1, C.revenueDate)
+        FROM Calendar C CROSS JOIN Bounds B
+        WHERE C.revenueDate < B.lastMonth
+      )
+      SELECT C.revenueDate,
+        COALESCE(SUM(COALESCE(H.TONG_TIEN, 0) - COALESCE(H.GIAM_GIA, 0)), 0) AS amount
+      FROM Calendar C
+      LEFT JOIN dbo.HOA_DON H ON H.NGAY_LAP >= C.revenueDate
+        AND H.NGAY_LAP < DATEADD(month, 1, C.revenueDate)
+        AND (@branchId IS NULL OR H.MA_CHINHANH = @branchId)
+      GROUP BY C.revenueDate
+      ORDER BY C.revenueDate
+      OPTION (MAXRECURSION 1000)` : `;WITH Calendar AS (
         SELECT CONVERT(date, CASE WHEN @period = 'month'
           THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1)
           ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END) AS revenueDate
@@ -380,27 +399,29 @@ async function getRevenue(period, branchId) {
         AND (@branchId IS NULL OR H.MA_CHINHANH = @branchId)
       GROUP BY C.revenueDate
       ORDER BY C.revenueDate
-      OPTION (MAXRECURSION 32)`),
+      OPTION (MAXRECURSION 32)`;
+  const [seriesResult, invoiceResult, topResult, branchResult, orderResult] = await Promise.all([
+    reportRequest().query(seriesQuery),
     reportRequest().query(`SELECT COUNT(*) AS invoiceCount,
       COALESCE(SUM(COALESCE(TONG_TIEN, 0) - COALESCE(GIAM_GIA, 0)), 0) AS total,
       COALESCE(AVG(COALESCE(TONG_TIEN, 0) - COALESCE(GIAM_GIA, 0)), 0) AS average
       FROM dbo.HOA_DON
-      WHERE NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
-        AND NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))
+      WHERE (@period = 'all' OR (NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
+        AND NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))))
         AND (@branchId IS NULL OR MA_CHINHANH = @branchId)`),
     reportRequest().query(`WITH InvoiceLines AS (
         SELECT HD.NGAY_LAP, HD.MA_CHINHANH, CTP.MA_MON, CTP.SO_LUONG, CTP.DON_GIA_TAI_DAT
         FROM dbo.HOA_DON HD
         INNER JOIN dbo.CHI_TIET_PHIEU CTP ON CTP.MA_PHIEU = HD.MA_PHIEU
-        WHERE HD.NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
-          AND HD.NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))
+        WHERE (@period = 'all' OR (HD.NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
+          AND HD.NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))))
           AND (@branchId IS NULL OR HD.MA_CHINHANH = @branchId)
         UNION ALL
         SELECT HD.NGAY_LAP, HD.MA_CHINHANH, CTD.MA_MON, CTD.SO_LUONG, CTD.DON_GIA_TAI_DAT
         FROM dbo.HOA_DON HD
         INNER JOIN dbo.CHI_TIET_DON_HANG_ONLINE CTD ON CTD.MA_DONHANG = HD.MA_DONHANG
-        WHERE HD.NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
-          AND HD.NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))
+        WHERE (@period = 'all' OR (HD.NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
+          AND HD.NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))))
           AND (@branchId IS NULL OR HD.MA_CHINHANH = @branchId)
       )
       SELECT TOP (8) M.TEN_MON AS name, M.NHOM_MON AS category,
@@ -414,14 +435,14 @@ async function getRevenue(period, branchId) {
         COALESCE(SUM(COALESCE(H.TONG_TIEN, 0) - COALESCE(H.GIAM_GIA, 0)), 0) AS revenue
       FROM dbo.CHI_NHANH C
       LEFT JOIN dbo.HOA_DON H ON H.MA_CHINHANH = C.MA_CHINHANH
-        AND H.NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
-        AND H.NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))
+        AND (@period = 'all' OR (H.NGAY_LAP >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
+        AND H.NGAY_LAP < DATEADD(day, 1, CONVERT(date, GETDATE()))))
       WHERE @branchId IS NULL OR C.MA_CHINHANH = @branchId
       GROUP BY C.MA_CHINHANH, C.TEN_CHINHANH ORDER BY revenue DESC`),
     reportRequest().query(`SELECT COUNT(*) AS orderCount
       FROM dbo.DON_HANG_ONLINE
-      WHERE NGAY_DAT >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
-        AND NGAY_DAT < DATEADD(day, 1, CONVERT(date, GETDATE()))
+      WHERE (@period = 'all' OR (NGAY_DAT >= CASE WHEN @period = 'month' THEN DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1) ELSE DATEADD(day, -6, CONVERT(date, GETDATE())) END
+        AND NGAY_DAT < DATEADD(day, 1, CONVERT(date, GETDATE()))))
         AND (@branchId IS NULL OR MA_CHINHANH = @branchId)`)
   ]);
   const revenueSeries = seriesResult.recordset.map((row) => ({
